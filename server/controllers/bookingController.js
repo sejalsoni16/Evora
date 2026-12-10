@@ -1,5 +1,5 @@
 
-const Booking = require('../models/bookings.js');
+const Booking = require('../models/Bookings.js');
 const OTP = require('../models/OTP.js');
 const Event = require('../models/Event.js');
 const {sendOTPEmail, sendBookingEmail} = require('../utils/email.js');
