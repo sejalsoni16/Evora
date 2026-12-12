@@ -33,7 +33,7 @@ const Home = () => {
                 <div className="absolute inset-0 opacity-150 bg-[url(https://images.pexels.com/photos/2263436/pexels-photo-2263436.jpeg?cs=srgb&dl=pexels-teddy-2263436.jpg&fm=jpg)] bg-cover bg-center"></div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
                 <div className="relative p-10 md:p-20 text-center flex flex-col items-center z-10">
-                    <span className="bg-white/20 text-white backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-6 border border-white/20">Welcome to Eventora</span>
+                    <span className="bg-white/20 text-white backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-6 border border-white/20">Welcome to Evora</span>
                     <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight tracking-tight drop-shadow-lg">
                         Find Your Next <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-500">Unforgettable</span> Experience
                     </h1>
@@ -93,8 +93,8 @@ const Home = () => {
                     {events.map(event => (
                         <div key={event._id} className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition flex flex-col">
                             <div className="h-48 bg-gray-200 overflow-hidden relative">
-                                {event.image ? (
-                                    <img src={event.image} alt={event.title} className="w-full h-full object-cover" />
+                                {event.imageUrl ? (
+                                    <img src={event.imageUrl} alt={event.title} className="w-full h-full object-cover" />
                                 ) : (
                                     <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-600 font-bold text-2xl">
                                         {event.category || 'Event'}
@@ -136,13 +136,13 @@ const Home = () => {
             <footer className="mt-auto pt-16 pb-8 border-t border-gray-200 text-center">
                 <div className="flex justify-center items-center gap-2 mb-4">
                     <FaTicketAlt className="text-gray-800 text-2xl" />
-                    <span className="text-xl font-bold text-gray-900">Eventora</span>
+                    <span className="text-xl font-bold text-gray-900">Evora</span>
                 </div>
                 <p className="text-gray-500 text-sm mb-6 max-w-md mx-auto">
                     The simplest, most dynamic way to manage, discover, and host world-class events in your local city. Let's make memories together.
                 </p>
                 <div className="text-xs text-gray-400 font-medium uppercase tracking-wider">
-                    &copy; {new Date().getFullYear()} Eventora Platform. All rights reserved.
+                    &copy; {new Date().getFullYear()} Evora Platform. All rights reserved.
                 </div>
             </footer>
         </div>

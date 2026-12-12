@@ -13,7 +13,7 @@ const transporter = nodemailer.createTransport({
 exports.sendBookingEmail = async(userEmail, userName, eventTitle) => {
   try {
     const mailOptions = {
-      from: process.env.EMAIL_USER,
+      from: `"Evora Team" <${process.env.EMAIL_USER}>`,
       to: userEmail,
       subject: `Booking Confirmed: ${eventTitle}`, 
       html: `
@@ -25,7 +25,8 @@ exports.sendBookingEmail = async(userEmail, userName, eventTitle) => {
     await transporter.sendMail(mailOptions);
     console.log(`Email sent successfully to`, userEmail);
   } catch (error) {
-    console.error('Error sending email:', error);
+    console.error('Error sending OTP email:', error);
+    throw error;
   }
 }
 
@@ -33,9 +34,10 @@ exports.sendOtpEmail = async (userEmail, otp, type) => {
   try {
     const title = type === 'account_verification' ? 'Verify your Evora Account' : 'Evora Booking Verification';
     const msg = type === 'account_verification' ? 'Please use the following OTP to verify your new Evora account.' : 'Please use the following OTP to verify and confirm your event booking.';
+    console.log(`OTP email sent to ${userEmail} for ${type}`);
 
     const mailOptions = {
-      from: process.env.EMAIL_USER,
+      from: `"Evora Team" <${process.env.EMAIL_USER}>`,
       to: userEmail,
       subject: title , 
       html: `
@@ -63,6 +65,7 @@ exports.sendOtpEmail = async (userEmail, otp, type) => {
     await transporter.sendMail(mailOptions);
     console.log(`OTP email sent to ${userEmail} for ${type}`)
   } catch (error) {
-    console.log(`Error sending OTP email to ${userEmail} for ${type}`, error)
-  }
+      console.error("Error sending OTP email:", error);
+      throw error;
+}
 }

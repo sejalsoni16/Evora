@@ -6,14 +6,14 @@ const protect = async (req, res, next) => {
   if(token){
     try {
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
-      req.user = await user.findById(decoded.id).select('password');
+      req.user = await user.findById(decoded.id).select('-password');
       if(!req.user){
         return res.status(401).json({message: 'Not authorized, user not found'});
       }
       next();
 
     } catch (error) {
-      return res.staus(401).json({ message: 'Not authorized, token failed'});
+      return res.status(401).json({ message: 'Not authorized, token failed'});
     }
   }
   else{
@@ -22,6 +22,9 @@ const protect = async (req, res, next) => {
 }
 
 const admin = (req, res, next) => {
+  console.log("Admin middleware reached");
+  console.log("Role:", req.user?.role);
+
   if(req.user && req.user.role === 'admin'){
     next();
   }

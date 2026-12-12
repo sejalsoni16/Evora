@@ -31,46 +31,86 @@ exports.getEventById = async (req,res) => {
   }
 };
 
-exports.createEvent = async(req, res) => {
-  const {title, description, date, location, category, totalSeats, ticketPrice, imageUrl} = req.body;
+exports.createEvent = async (req, res) => {
   try {
+    console.log("Event request body:", req.body);
+    console.log("Logged-in admin:", req.user);
+
+    const {
+      title,
+      description,
+      date,
+      location,
+      category,
+      totalSeats,
+      ticketPrice,
+      imageUrl
+    } = req.body;
+
     const event = await Event.create({
       title,
-      description, 
-      date, 
-      location, 
-      category, 
-      totalSeats, 
-      ticketPrice, 
-      imageUrl
-    })
+      description,
+      date,
+      location,
+      category,
+      totalSeats: Number(totalSeats),
+      availableSeats: Number(totalSeats),
+      ticketPrice: Number(ticketPrice),
+      imageUrl,
+      createdBy: req.user._id
+    });
+
     res.status(201).json(event);
+
   } catch (error) {
-    res.status(500).json({error: error.message});
+    console.error("CREATE EVENT ERROR:", error);
+    res.status(500).json({ error: error.message });
   }
-}
+};
 
 exports.updateEvent = async (req, res) => {
-  const {title, description, date, location, category, totalSeats, ticketPrice, imageUrl} = req.body;
+  const {
+    title,
+    description,
+    date,
+    location,
+    category,
+    totalSeats,
+    ticketPrice,
+    imageUrl
+  } = req.body;
+
   try {
-    const event = await Event.findByIdAndUpdate(req.params.id, [
-      title,
-      description, 
-      date, 
-      location, 
-      category, 
-      totalSeats, 
-      ticketPrice, 
-      imageUrl
-    ], {new: true});
-    if(!event){
-      return res.status(404).json({error: 'Event not found'});
+    const event = await Event.findByIdAndUpdate(
+      req.params.id,
+      {
+        title,
+        description,
+        date,
+        location,
+        category,
+        totalSeats,
+        availableSeats: totalSeats,
+        ticketPrice,
+        imageUrl
+      },
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (!event) {
+      return res.status(404).json({ error: 'Event not found' });
     }
+
     res.json(event);
+
   } catch (error) {
-    res.status(500).json({error: error.message});
+    console.error("Update event error:", error);
+    res.status(500).json({ error: error.message });
   }
-}
+};
 
 exports.deleteEvent = async (req,res) => {
   try{

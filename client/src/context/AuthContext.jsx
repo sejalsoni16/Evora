@@ -1,6 +1,7 @@
 //local storage
 import React from 'react';
 import {useState, useEffect} from 'react';
+import api from '../utils/axios.js';
 export const AuthContext = React.createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -21,6 +22,7 @@ export const AuthProvider = ({ children }) => {
       setUser(data);
       localStorage.setItem("user", JSON.stringify(data));
       localStorage.setItem("token", data.token);
+      return data;
       
     } catch (error) {
       console.error("login failed", error);
@@ -39,9 +41,9 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
-  const verifyOtp = async () => {
+  const verifyOtp = async (email, otp) => {
     try{
-      const {data} = await api.post('/auth/verify-otp');
+      const {data} = await api.post('/auth/verify-otp', {email, otp});
       setUser(data);
       localStorage.setItem("user", JSON.stringify(data));
       localStorage.setItem("token", data.token);
