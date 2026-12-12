@@ -27,17 +27,6 @@ mongoose.connect(process.env.MONGODB_URL)
 
 const PORT = process.env.PORT || 5000;
 
-console.log("Configured PORT:", PORT);
-console.log("Express app type:", typeof app);
-
-const server = app.listen(PORT, '127.0.0.1', () => {
-    console.log("Server listening:", server.address());
-});
-
-server.on('error', (err) => {
-    console.error("SERVER LISTEN ERROR:", err);
-});
-
-server.on('close', () => {
-    console.log("SERVER CLOSED");
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
 });
